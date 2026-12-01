@@ -1,0 +1,8 @@
+# ENGE1215-Final-Project-Matlab
+Shared workspace with group project members to collaborate on the Matlab code that will import, interpret, analyze,  and visualize the data
+
+> Work in progress
+
+- Step 1: Import CSV File using readMatrix()
+- Step 2: Organize all 6 activities into matrices
+- Step 3: Find the ce
