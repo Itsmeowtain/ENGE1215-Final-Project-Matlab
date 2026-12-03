@@ -12,17 +12,17 @@ disp(size(Activity)); %Debug , array size 7352
 classMeans = nan(6,1);
 category = ["STANDING", "SITTING", "LAYING","WALKING", "WALKING_DOWNSTAIRS","WALKING_UPSTAIRS"];
 
-%average/calculate mean for all test subjects' tBodyAcc values by ctg
-%create a boxplot for all 6 categories
+%average/calculate mean for training subjects' tBodyAcc values by ctg
 feature = M.("tBodyAcc-std()-X");
-figure; hold on;
 for i = 1:6
  categoryRows = strcmp(Activity,category(i));
  classMeans(i) = mean(feature(categoryRows), "omitnan");
- temp = categorical(Activity, category);
- boxchart(temp, feature, 'GroupByColor', temp, 'BoxWidth', 1.5, 'MarkerSize', 0.7, 'JitterOutliers', 'on');
+end
+disp("Categorical: " + strjoin(string(classMeans), ", "));
+
+ actCat = categorical(Activity, category);
+ boxchart(actCat, feature, 'MarkerSize', 0.7, 'JitterOutliers', 'on');
  ylim([-1.1 1.1]);
  title('Box Chart : tBodyAcc-stdX');
-end
-disp(classMeans);
-
+ xlabel('Activity');
+ ylabel('tBodyAcc-std()-X');
