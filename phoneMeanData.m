@@ -20,7 +20,7 @@ for i = 1:6
  categoryRows = strcmp(Activity,category(i));
  classMeans(i) = mean(feature(categoryRows), "omitnan");
  temp = categorical(Activity, category);
- boxchart(temp, feature, 'GroupByColor', temp, 'BoxWidth', 1, 'MarkerSize', 0.7, 'JitterOutliers', 'on');
+ boxchart(temp, feature, 'GroupByColor', temp, 'BoxWidth', 1.5, 'MarkerSize', 0.7, 'JitterOutliers', 'on');
  ylim([-1.1 1.1]);
  title('Box Chart : tBodyAcc-stdX');
 end
