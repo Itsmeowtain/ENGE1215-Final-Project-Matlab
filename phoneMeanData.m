@@ -26,3 +26,24 @@ disp("Categorical: " + strjoin(string(classMeans), ", "));
  title('Box Chart : tBodyAcc-stdX');
  xlabel('Activity');
  ylabel('tBodyAcc-std()-X');
+ testData = readtable('test.csv', "VariableNamingRule", "preserve");
+testData = rmmissing(testData);
+testFeature = testData.("tBodyAcc-std()-X");
+
+%confusion matrix
+[~, actualActivity] = ismember(string(testData.Activity), category);
+counts = zeros(6, 6);
+
+for i = 1:height(testData)
+    differences = abs(testFeature(i) - classMeans);
+    [~, predicted] = min(differences);
+
+    actual = actualActivity(i);
+    counts(actual, predicted) = counts(actual, predicted) + 1;
+end
+
+figure;
+chart = heatmap(category, category, counts);
+chart.Title = "Activity Recognition Confusion Matrix";
+chart.XLabel = "Predicted Activity";
+chart.YLabel = "Actual Activity";
